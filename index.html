@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>បណ្តាញ LAN សាកលវិទ្យាល័យ បៀលប្រាយ</title>
+<meta name="description" content="ការរចនា ដោះស្រាយបញ្ហា និងគ្រប់គ្រងបណ្តាញ LAN នៃសាកលវិទ្យាល័យ បៀលប្រាយ">
+<meta name="theme-color" content="#070d1c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600&family=Noto+Serif+Khmer:wght@500;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070d1c;--bg2:#0c1630;--glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);--ink:#eef2fb;--mute:#9fb0d3;--gold:#e6b85c;--gold2:#f6dc9a;--blue:#5b8cff;--ok:#3ddc97;--warn:#ffb454;--sw:#16264d;--shadow:0 20px 60px rgba(0,0,0,.45);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f4f6fb;--bg2:#e8edf8;--glass:rgba(255,255,255,.8);--line:rgba(15,27,51,.12);--ink:#0c1630;--mute:#51618a;--gold:#b8861f;--gold2:#8a6414;--blue:#2f5fe0;--ok:#12805a;--warn:#b45f06;--sw:#13264f;--shadow:0 20px 50px rgba(15,27,51,.12);color-scheme:light}}
+:root[data-theme=light]{--bg:#f4f6fb;--bg2:#e8edf8;--glass:rgba(255,255,255,.8);--line:rgba(15,27,51,.12);--ink:#0c1630;--mute:#51618a;--gold:#b8861f;--gold2:#8a6414;--blue:#2f5fe0;--ok:#12805a;--warn:#b45f06;--sw:#13264f;--shadow:0 20px 50px rgba(15,27,51,.12);color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(90px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Kantumruy Pro","Noto Sans Khmer",system-ui,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 15% 0,rgba(91,140,255,.2),transparent 70%),radial-gradient(50% 40% at 90% 10%,rgba(230,184,92,.14),transparent 70%),var(--bg);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{background-position:6% 4%,-5% 8%,0 0;filter:hue-rotate(8deg)}}
+h1,h2,h3{font-family:"Noto Serif Khmer","Kantumruy Pro",serif;font-weight:700;line-height:1.5;margin:0}
+.top{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 24px));z-index:50;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:var(--shadow);animation:drop .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-30px)}}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;line-height:1.25;font-size:14px;white-space:nowrap}
+.logo{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 200deg,var(--gold),var(--gold2),var(--gold));display:grid;place-items:center;color:#0b1330;font:800 15px Manrope;flex:none;box-shadow:0 0 0 4px rgba(230,184,92,.15)}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--mute)}
+nav.m{display:flex;gap:2px;margin-left:auto;position:relative}
+nav.m a{color:var(--mute);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;transition:color .25s,background .25s;white-space:nowrap}
+nav.m a:hover{color:var(--ink)}nav.m a.on{color:var(--ink);background:rgba(230,184,92,.16);box-shadow:inset 0 0 0 1px rgba(230,184,92,.35)}
+.btn{font:inherit;font-size:13px;cursor:pointer;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:6px 14px;transition:.25s}.btn:hover{border-color:var(--gold)}
+#menu{display:none}
+.bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--gold));z-index:60}
+main{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+section{padding:70px 0 10px}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 40px;position:relative}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--gold2);border:1px solid rgba(230,184,92,.35);border-radius:99px;padding:3px 14px;margin:0 8px 8px 0;background:rgba(230,184,92,.07)}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero h1{font-size:clamp(30px,5.4vw,64px);max-width:15em;margin:18px 0 20px;letter-spacing:-.01em;background:linear-gradient(100deg,var(--ink) 30%,var(--gold2) 50%,var(--ink) 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.1s .25s cubic-bezier(.2,.8,.2,1) both,shine 7s 1.6s ease-in-out infinite}
+@keyframes shine{50%{background-position:100% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(34px);filter:blur(10px)}}
+.hero p{max-width:620px;color:var(--mute);font-size:17px;margin:0 0 28px;animation:rise 1.1s .45s cubic-bezier(.2,.8,.2,1) both}
+.hero .tags{animation:rise 1s .1s both}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;animation:rise 1.1s .65s cubic-bezier(.2,.8,.2,1) both}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:24px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+.stat b{display:block;font:800 44px/1.2 Manrope,"Kantumruy Pro";background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--mute);font-size:14px}
+.scroll{position:absolute;bottom:14px;left:50%;width:22px;height:36px;border:1.5px solid var(--line);border-radius:12px}
+.scroll:after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold);animation:wheel 1.8s infinite}
+@keyframes wheel{to{transform:translateY(12px);opacity:0}}
+.eb{color:var(--gold);font-weight:600;font-size:14px;margin-bottom:6px}
+h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:10px}.lead{color:var(--mute);max-width:760px;margin:0 0 28px}
+.grid{display:grid;gap:16px}.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.glass h3{font-size:18px;margin-bottom:6px}.glass p{margin:0;color:var(--mute)}
+.lift{transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s}.lift:hover{transform:translateY(-6px);border-color:rgba(230,184,92,.5)}
+.num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;color:var(--gold);background:rgba(230,184,92,.1);border:1px solid rgba(230,184,92,.3);margin-bottom:12px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.dia{overflow-x:auto;padding:12px}.dia svg{min-width:660px;width:100%;height:auto;display:block}
+svg text{font-family:"Kantumruy Pro",sans-serif;fill:var(--ink)}svg .mu{fill:var(--mute)}
+.zone{fill:rgba(91,140,255,.07);stroke:var(--blue);stroke-opacity:.5}.zone.g{fill:rgba(61,220,151,.06);stroke:var(--ok)}
+.sw{fill:var(--sw);stroke:rgba(255,255,255,.18)}.mc{fill:var(--gold)}.pc{fill:var(--blue);animation:pc 2.4s ease-in-out infinite}.pc.g{fill:var(--ok)}
+@keyframes pc{50%{opacity:.35}}
+.fiber{fill:none;stroke:var(--warn);stroke-width:3;stroke-dasharray:8 8;animation:flow 1s linear infinite;filter:drop-shadow(0 0 5px var(--warn))}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.pk{fill:#fff;filter:drop-shadow(0 0 6px var(--gold))}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mute);font-weight:500;font-size:13px}tbody tr{transition:background .25s}tbody tr:hover{background:rgba(255,255,255,.04)}
+code,.mono{font:500 13px ui-monospace,Menlo,Consolas,monospace;background:rgba(91,140,255,.14);padding:2px 8px;border-radius:7px}
+.bad{color:var(--warn);font-weight:600}.good{color:var(--ok);font-weight:600}
+.note{border:1px solid rgba(255,180,84,.4);background:rgba(255,180,84,.08);padding:16px 18px;border-radius:16px;margin-top:18px;color:var(--mute)}.note b{color:var(--warn)}
+details{background:var(--glass);border:1px solid var(--line);border-radius:18px;margin-bottom:10px;transition:border-color .3s}details[open]{border-color:rgba(230,184,92,.45)}
+summary{cursor:pointer;padding:15px 20px;font-weight:600;display:flex;gap:12px;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";margin-left:auto;font-size:22px;color:var(--gold);transition:transform .35s}details[open] summary:after{transform:rotate(135deg)}
+details>div{padding:0 20px 18px;color:var(--mute);animation:open .5s cubic-bezier(.2,.8,.2,1)}@keyframes open{from{opacity:0;transform:translateY(-8px)}}details b{color:var(--ink)}
+.chip{font-size:12px;padding:1px 11px;border-radius:99px;background:rgba(91,140,255,.16);color:var(--blue);font-weight:600}
+.steps{position:relative;display:grid;gap:14px;counter-reset:s;padding-left:30px}
+.steps:before{content:"";position:absolute;left:16px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--gold),var(--blue));opacity:.4;transform-origin:top;transform:scaleY(var(--p,0));transition:transform .2s linear}
+.step{position:relative;display:block;padding:16px 20px}.step:before{counter-increment:s;content:counter(s);position:absolute;left:-30px;top:16px;width:34px;height:34px;margin-left:-1px;border-radius:50%;background:var(--gold);color:#0b1330;font:800 14px Manrope;display:grid;place-items:center;box-shadow:0 0 0 6px var(--bg)}
+.step b{display:block}.step span{color:var(--mute)}
+.calc .row{display:grid;grid-template-columns:1fr 110px auto;gap:10px;margin-bottom:16px}
+.calc input{font:inherit;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);width:100%;transition:border-color .25s,box-shadow .25s}.calc input:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px rgba(230,184,92,.15)}
+.go{border:0;border-radius:14px;padding:0 26px;font:inherit;font-weight:600;cursor:pointer;color:#0b1330;background:linear-gradient(135deg,var(--gold2),var(--gold));transition:transform .25s,box-shadow .25s}.go:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(230,184,92,.35)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.res div{border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:rgba(255,255,255,.03);animation:rise .5s both}
+.res small{display:block;color:var(--mute);font-size:12px}.res b{font:600 14px ui-monospace,Menlo,monospace}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:40px 0 10px;border-top:1px solid var(--line);margin-top:60px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:980px){nav.m{position:fixed;top:calc(74px + env(safe-area-inset-top,0px));left:12px;right:12px;flex-direction:column;padding:10px;border-radius:22px;background:var(--bg2);border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(-10px);transition:.3s}nav.m.open{opacity:1;pointer-events:auto;transform:none}#menu{display:inline-block;margin-left:auto}nav.m{margin-left:0}.top .btn#theme{order:3}}
+@media(max-width:620px){.calc .row{grid-template-columns:1fr 90px}.go{grid-column:1/-1;padding:12px}.brand small{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1{color:var(--ink);background:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<header class="top">
+  <div class="brand"><div class="logo">B</div><div>បណ្តាញ BBU LAN<small>សាកលវិទ្យាល័យ បៀលប្រាយ</small></div></div>
+  <nav class="m" id="nav">
+    <a href="#home" class="on">ទំព័រដើម</a><a href="#topology">ដ្យាក្រាម</a><a href="#addressing">អាសយដ្ឋាន IP</a><a href="#troubleshoot">ដោះស្រាយបញ្ហា</a><a href="#plan">ការដំឡើង</a><a href="#rules">បទបញ្ជា</a><a href="#tools">ម៉ាស៊ីនគណនា</a>
+  </nav>
+  <button class="btn" id="theme" aria-label="ប្តូរពណ៌">◐</button>
+  <button class="btn" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="tags"><span class="pill">បណ្តាញកុំព្យូទ័រ</span><span class="pill">ករណីសិក្សា</span><span class="pill">៣ អគារ</span></div>
+  <h1>ការរចនា ដោះស្រាយបញ្ហា និងគ្រប់គ្រងបណ្តាញ LAN នៃសាកលវិទ្យាល័យ បៀលប្រាយ</h1>
+  <p>បណ្តាញបុគ្គលិកតភ្ជាប់អគារ A, C និង E តាមខ្សែ Fiber Optic រួមមានដ្យាក្រាម Topology មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា និងបទបញ្ជាផ្ទៃក្នុងសម្រាប់អ្នកប្រើប្រាស់។</p>
+  <div class="stats">
+    <div class="glass stat lift"><b>៣</b><span>អគារ៖ A (ស្នូល), C និង E</span></div>
+    <div class="glass stat lift"><b>១៨</b><span>កុំព្យូទ័របុគ្គលិក (អគារ C ១៦, អគារ E ២)</span></div>
+    <div class="glass stat lift"><b>១៤</b><span>ប្រការក្នុងបទបញ្ជាផ្ទៃក្នុង</span></div>
+  </div>
+  <div class="scroll" aria-hidden="true"></div>
+</section>
+
+<section class="rv">
+  <div class="grid g3">
+    <div class="glass lift"><div class="num"></div><h3>គូរ Topology</h3><p>ដ្យាក្រាមបណ្តាញរបស់សាកលវិទ្យាល័យ។</p></div>
+    <div class="glass lift"><div class="num"></div><h3>ស្វែងរកបញ្ហា</h3><p>រកបញ្ហាបណ្តាញ និងបង្ហាញដំណោះស្រាយ។</p></div>
+    <div class="glass lift"><div class="num"></div><h3>តែងបទបញ្ជា</h3><p>បទបញ្ជាផ្ទៃក្នុងសម្រាប់អ្នកប្រើប្រាស់បណ្តាញ។</p></div>
+  </div>
+</section>
+
+<section id="topology" class="rv">
+  <div class="eb"></div><h2>ដ្យាក្រាមបណ្តាញ (Topology)</h2>
+  <p class="lead">អគារ A ជាស្នូល។ Switch តភ្ជាប់ទៅ Media Converter រួចបញ្ជូនខ្សែ Fiber ទៅអគារ C និង E។ អគារនីមួយៗបម្លែងត្រឡប់ជា Ethernet រួចតភ្ជាប់ Switch ទៅកុំព្យូទ័រ (Star ក្នុងអគារ, Tree ទាំងមូល)។</p>
+  <div class="glass dia">
+  <svg viewBox="0 0 820 470" role="img" aria-label="Topology">
+    <defs><path id="pl" d="M345 118 H180 V250"/><path id="pr" d="M475 118 H640 V250"/></defs>
+    <rect class="zone" x="270" y="10" width="280" height="128" rx="20"/>
+    <text x="410" y="36" text-anchor="middle" font-weight="700" font-size="16">អគារ A (ស្នូល)</text>
+    <text class="mu" x="410" y="58" text-anchor="middle" font-size="12">172.18.1.101 · /24 · GW 172.18.0.1</text>
+    <rect class="sw" x="320" y="72" width="180" height="26" rx="8"/><text x="410" y="90" text-anchor="middle" font-size="12" style="fill:#fff">Switch (TP-Link)</text>
+    <rect class="mc" x="345" y="106" width="130" height="24" rx="8"/><text x="410" y="123" text-anchor="middle" font-size="12" font-weight="600" style="fill:#0b1330">Media Converter</text>
+    <use href="#pl" class="fiber"/><use href="#pr" class="fiber"/>
+    <circle class="pk" r="5"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#pl"/></animateMotion></circle>
+    <circle class="pk" r="5"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite"><mpath href="#pl"/></animateMotion></circle>
+    <circle class="pk" r="5"><animateMotion dur="3s" begin=".7s" repeatCount="indefinite"><mpath href="#pr"/></animateMotion></circle>
+    <circle class="pk" r="5"><animateMotion dur="3s" begin="2.2s" repeatCount="indefinite"><mpath href="#pr"/></animateMotion></circle>
+    <text x="262" y="108" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--warn)">ខ្សែ Fiber Optic</text>
+    <text x="560" y="108" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--warn)">ខ្សែ Fiber Optic</text>
+    <rect class="zone" x="20" y="255" width="320" height="205" rx="20"/>
+    <text x="180" y="281" text-anchor="middle" font-weight="700" font-size="16">អគារ C</text>
+    <text class="mu" x="180" y="300" text-anchor="middle" font-size="12">172.19.1.89 · /23 · GW 172.19.0.1</text>
+    <rect class="mc" x="115" y="310" width="130" height="22" rx="7"/><text x="180" y="325" text-anchor="middle" font-size="11" font-weight="600" style="fill:#0b1330">Media Converter</text>
+    <rect class="sw" x="95" y="342" width="170" height="24" rx="7"/><text x="180" y="358" text-anchor="middle" font-size="12" style="fill:#fff">Switch</text>
+    <g id="pcs"></g><text x="180" y="448" text-anchor="middle" font-weight="700" font-size="14">កុំព្យូទ័រ ១៦ គ្រឿង</text>
+    <rect class="zone g" x="480" y="255" width="320" height="205" rx="20"/>
+    <text x="640" y="281" text-anchor="middle" font-weight="700" font-size="16">អគារ E</text>
+    <text class="mu" x="640" y="300" text-anchor="middle" font-size="12">172.17.2.156 · /22 · GW 172.17.0.1</text>
+    <rect class="mc" x="575" y="310" width="130" height="22" rx="7"/><text x="640" y="325" text-anchor="middle" font-size="11" font-weight="600" style="fill:#0b1330">Media Converter</text>
+    <rect class="sw" x="555" y="342" width="170" height="24" rx="7"/><text x="640" y="358" text-anchor="middle" font-size="12" style="fill:#fff">Switch</text>
+    <path d="M640 366 V376 H602 V384 M640 376 H679 V384" stroke="var(--ok)" stroke-width="2" fill="none"/>
+    <rect class="pc g" x="585" y="384" width="34" height="24" rx="5"/><rect class="pc g" x="662" y="384" width="34" height="24" rx="5" style="animation-delay:.6s"/>
+    <text x="640" y="448" text-anchor="middle" font-weight="700" font-size="14">កុំព្យូទ័រ ២ គ្រឿង</text>
+  </svg></div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="glass lift"><h3>ហេតុអ្វីប្រើ Media Converter?</h3><p>Switch មានច្រក RJ45 តែខ្សែរវាងអគារជា Fiber។ ឧបករណ៍នេះបម្លែងសញ្ញា Ethernet ទៅជា Fiber និងផ្ទុយមកវិញ។</p></div>
+    <div class="glass lift"><h3>ហេតុអ្វីប្រើ Fiber?</h3><p>ខ្សែ UTP បានត្រឹម ១០០ ម៉ែត្រ។ Fiber ទៅបានឆ្ងាយ និងមិនរងការរំខានពីអគ្គិសនី។</p></div>
+    <div class="glass lift"><h3>បណ្តាញសិស្ស</h3><p>និស្សិតប្រើតែ Internet នៅអគារ A, B, C, D និង E ដោយញែកដាច់ពីបណ្តាញបុគ្គលិក។</p></div>
+  </div>
+</section>
+
+<section id="addressing" class="rv">
+  <div class="eb">ការវិភាគ</div><h2>អាសយដ្ឋាន IP</h2>
+  <p class="lead">អគារនីមួយៗជា Subnet មួយ គណនាពី IP និង Subnet Mask ដែលបានផ្តល់។</p>
+  <div class="glass tw"><table>
+    <thead><tr><th>អគារ</th><th>IP</th><th>Mask</th><th>Network</th><th>Broadcast</th><th>Host ប្រើបាន</th><th>Gateway</th></tr></thead>
+    <tbody>
+    <tr><td><b>A</b></td><td class="mono">172.18.1.101</td><td>/24</td><td class="mono">172.18.1.0</td><td class="mono">172.18.1.255</td><td>254</td><td><span class="bad">172.18.0.1 ✗</span></td></tr>
+    <tr><td><b>C</b></td><td class="mono">172.19.1.89</td><td>/23</td><td class="mono">172.19.0.0</td><td class="mono">172.19.1.255</td><td>510</td><td><span class="good">172.19.0.1 ✓</span></td></tr>
+    <tr><td><b>E</b></td><td class="mono">172.17.2.156</td><td>/22</td><td class="mono">172.17.0.0</td><td class="mono">172.17.3.255</td><td>1,022</td><td><span class="good">172.17.0.1 ✓</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>អាចមានការកំណត់ខុសនៅអគារ A។</b> Mask 255.255.255.0 ធ្វើឱ្យ 172.18.1.101 នៅ Network 172.18.1.0/24 ប៉ុន្តែ Gateway 172.18.0.1 នៅ Network 172.18.0.0/24 ផ្សេងគ្នា ដូច្នេះម៉ាស៊ីនមិនអាចទៅ Gateway បាន។ ដំណោះស្រាយ៖ ប្តូរ Mask ទៅ 255.255.254.0 (/23) ឬដាក់ Gateway ជា 172.18.1.1។ អគារ C និង E ត្រឹមត្រូវ។</div></div>
+  <div class="glass lift" style="margin-top:16px"><h3>ការទំនាក់ទំនងរវាងអគារ</h3><p>អគារ A, C, E ជា Network ខុសគ្នា ដូច្នេះត្រូវការ Router ឬ Layer 3 Switch ដើម្បី Route រវាងគ្នា។ Switch ធម្មតាបញ្ជូនបានតែក្នុង Subnet តែមួយ។</p></div>
+</section>
+
+<section id="troubleshoot" class="rv">
+  <div class="eb"></div><h2>ការដោះស្រាយបញ្ហា</h2>
+  <p class="lead">បញ្ហាទូទៅនៃបណ្តាញនេះ មូលហេតុ និងដំណោះស្រាយ។ ចុចដើម្បីមើល។</p>
+  <details open><summary><span class="chip">ខ្សែ</span>ខ្សែ LAN មិនអាចតភ្ជាប់បាន</summary><div><b>មូលហេតុ៖</b> ខ្សែ UTP ដាច់ ឬ RJ45 ដាក់មិនត្រឹមត្រូវ។<br><b>ដំណោះស្រាយ៖</b> ប្រើ Crimp Tool ដាក់ RJ45 ឡើងវិញ និងប្រើ Cable Tester ត្រួតពិនិត្យខ្សែ។</div></details>
+  <details><summary><span class="chip">ចម្ងាយ</span>ខ្សែ LAN ចម្ងាយឆ្ងាយពេក</summary><div><b>មូលហេតុ៖</b> Switch ប្រើច្រក RJ45 តែខ្សែរវាងអគារជា Fiber ហើយ UTP បានត្រឹម ១០០ ម៉ែត្រ។<br><b>ដំណោះស្រាយ៖</b> ប្រើ Media Converter នៅចុងទាំងពីរ (Ethernet ⇄ Fiber)។</div></details>
+  <details><summary><span class="chip">រូបវន្ត</span>ខ្សែខូច ការរំខាន ឬខ្សែមិនស្តង់ដារ</summary><div><b>ខូចខាត៖</b> ប្រើ Trunk បំពង់ PVC ឬខ្សែមានសរសៃលោហៈការពារ។<br><b>រលកអគ្គិសនី៖</b> ប្តូរទៅ Fiber ឬការពារដោយ Trunk។<br><b>ខ្សែមិនស្តង់ដារ៖</b> ប្តូរខ្សែ Cat ឱ្យត្រូវស្តង់ដារ (ឧ. Cat6)។</div></details>
+  <details><summary><span class="chip">Routing</span>អគារ C និង E មិនអាចទំនាក់ទំនងគ្នា</summary><div><b>មូលហេតុ៖</b> មិនទាន់តភ្ជាប់ ឬមិនទាន់កំណត់ Routing។<br><b>ដំណោះស្រាយ៖</b> តភ្ជាប់ Switch ទាំងពីរទៅ Main Switch រួចកំណត់ Router ឬ Layer 3 Switch។</div></details>
+  <details><summary><span class="chip">បរិយាកាស</span>ខ្សែខូចដោយបរិស្ថាន</summary><div><b>មូលហេតុ៖</b> កណ្តុរកាត់ ភ្លៀង ឬបែកបាក់។<br><b>ដំណោះស្រាយ៖</b> ដាក់ក្នុង Trunk ឬ Conduit និងប្រើខ្សែស្តង់ដារសម្រាប់ដំឡើងក្រៅអគារ។</div></details>
+  <details><summary><span class="chip">IP</span>បញ្ហា Protocol និងអាសយដ្ឋាន IP</summary><div><b>មិនបាន Config ឬ IP ខុស Network៖</b> កំណត់ IP ឡើងវិញ។<br><b>ជាន់ IP គ្នា៖</b> កំណត់ឡើងវិញ ឬប្រើ DHCP Server។<br><b>Mask/Gateway ខុស៖</b> ពិនិត្យ និងកំណត់ឱ្យត្រឹមត្រូវ។</div></details>
+  <h3 style="margin:34px 0 14px;font-size:20px">លំដាប់ត្រួតពិនិត្យ</h3>
+  <div class="grid g3">
+    <div class="glass lift"><div class="num">១</div><h3>Cable Tester</h3><p>ពិនិត្យខ្សែ LAN។</p></div>
+    <div class="glass lift"><div class="num">២</div><h3><code>ipconfig</code></h3><p>ពិនិត្យ IP Address។</p></div>
+    <div class="glass lift"><div class="num">៣</div><h3><code>ping</code></h3><p>សាកល្បងការតភ្ជាប់។</p></div>
+    <div class="glass lift"><div class="num">៤</div><h3>នៅតែមិនបាន?</h3><p>ពិនិត្យ Switch, Router និង IP Configuration។</p></div>
+  </div>
+</section>
+
+<section id="plan" class="rv">
+  <div class="eb">ការអនុវត្ត</div><h2>ផែនការអនុវត្តសម្រាប់អគារ C និង E</h2>
+  <p class="lead">ធ្វើតាមលំដាប់ខាងក្រោម។</p>
+  <div class="steps" id="steps">
+    <div class="glass step"><b>Survey អគារ</b><span>វាស់ចម្ងាយរវាងអគារ C និង E ហើយកំណត់ទីតាំង Switch, Rack និងខ្សែ។</span></div>
+    <div class="glass step"><b>រៀបចំឧបករណ៍</b><span>Cat6, Fiber Optic, Switch, Media Converter, PoE Switch, Patch Panel និង RJ45។</span></div>
+    <div class="glass step"><b>ដំឡើងខ្សែ</b><span>ដំឡើងតាម Cable Trunking និងដាក់ Label ទាំងពីរចុង។</span></div>
+    <div class="glass step"><b>តភ្ជាប់ឧបករណ៍</b><span>ភ្ជាប់ Main Switch ទៅ Switch C និង Switch E។</span></div>
+    <div class="glass step"><b>កំណត់បណ្តាញ</b><span>កំណត់ IP, Subnet Mask, Gateway និង VLAN ប្រសិនបើត្រូវការ។</span></div>
+    <div class="glass step"><b>សាកល្បង និងថែទាំ</b><span>ប្រើ Cable Tester និង Ping ដើម្បីធានាថាបណ្តាញដំណើរការល្អ។</span></div>
+  </div>
+</section>
+
+<section id="rules" class="rv">
+  <div class="eb"></div><h2>បទបញ្ជាផ្ទៃក្នុង</h2>
+  <p class="lead">លេខ ០០២២/១០ ស.ប.ប ធ្វើនៅសៀមរាប ថ្ងៃទី០៥ ខែធ្នូ ឆ្នាំ២០២៦ ដោយប្រធានការិយាល័យ MIS។ សង្ខេប ១៤ ប្រការ។</p>
+  <div class="grid g2">
+    <div class="glass lift"><h3>១ · សិទ្ធិប្រើប្រាស់</h3><p>សម្រាប់បុគ្គលិក សាស្ត្រាចារ្យ និងគណៈគ្រប់គ្រងប៉ុណ្ណោះ។ ភ្ញៀវត្រូវមានការអនុញ្ញាតពី MIS។</p></div>
+    <div class="glass lift"><h3>២ · ការចុះឈ្មោះ</h3><p>ចុះឈ្មោះឧបករណ៍ និងបង្កើតគណនី ឬកំណត់ IP តាមរយៈ MIS។</p></div>
+    <div class="glass lift"><h3>៣ · សុវត្ថិភាពគណនី</h3><p>រក្សាគណនី និងពាក្យសម្ងាត់ជាសម្ងាត់ មិនឱ្យអ្នកដទៃដឹង ឬប្រើ។</p></div>
+    <div class="glass lift"><h3>៤ · ឧបករណ៍ និងខ្សែ</h3><p>មិនត្រូវដក ដូរ ប្តូរទីតាំងខ្សែ Switch, Router, Access Point ឬកែ IP ដោយខ្លួនឯង។</p></div>
+    <div class="glass lift"><h3>៥ · ដោះស្រាយបញ្ហា</h3><p>រាយការណ៍ភ្លាមៗទៅ MIS ពេលបណ្តាញយឺត ឬមិនអាចភ្ជាប់បាន។</p></div>
+    <div class="glass lift"><h3>៦ · កម្មវិធី និង Flash Drive</h3><p>ប្រើតែកម្មវិធីមានអាជ្ញាបណ្ណ និង Scan ឧបករណ៍ទុកទិន្នន័យដោយ Antivirus មុនប្រើ។</p></div>
+    <div class="glass lift"><h3>៧ · ប្រើប្រាស់ដោយក្រមសីលធម៌</h3><p>មិនទាញយកឯកសារធំៗ ឬប្រើកម្មវិធីរំខានបណ្តាញ និង Remote Shutdown អ្នកដទៃ។</p></div>
+    <div class="glass lift"><h3>៨ · មាតិកាហាមឃាត់</h3><p>ហាមដាច់ខាតការបើក ទាញយក ឬចែករំលែករូបភាព វីដេអូអាសអាភាស ឬគេហទំព័រខុសច្បាប់។</p></div>
+    <div class="glass lift"><h3>៩ · គោលបំណង</h3><p>សម្រាប់ការងារ បង្រៀន និងស្រាវជ្រាវ។ ហាមធ្វើជំនួញ បង្កើតមេរោគ ឬ Hack។</p></div>
+    <div class="glass lift"><h3>១០ · បញ្ចប់ម៉ោងការងារ</h3><p>Save ឯកសារ Log Out និង Shut Down កុំព្យូទ័រ ដើម្បីសុវត្ថិភាព និងសន្សំអគ្គិសនី។</p></div>
+    <div class="glass lift"><h3>១១ · ឧប្បត្តិហេតុអាសន្ន</h3><p>ពេលមានអគ្គិភ័យ ឬអគ្គិសនីឆ្លង ចាកចេញដោយស្ងប់ស្ងាត់ ហើយជូនដំណឹងសន្តិសុខ។</p></div>
+    <div class="glass lift"><h3>១២ · Wi-Fi</h3><p>ប្រើ Wi-Fi ផ្លូវការដែល MIS ផ្តល់ ហាមចែកលេខសម្ងាត់ ឬដំឡើង Hotspot ផ្ទាល់ខ្លួន។</p></div>
+    <div class="glass lift"><h3>១៣ · ឧបករណ៍ផ្ទាល់ខ្លួន (BYOD)</h3><p>ត្រូវត្រួតពិនិត្យសុវត្ថិភាព និងចុះបញ្ជី MAC Address នៅ MIS មុន ព្រមទាំងមាន Antivirus។</p></div>
+    <div class="glass lift"><h3>១៤ · ការទទួលខុសត្រូវ</h3><p>ការបំពានត្រូវទទួលខុសត្រូវតាមបទបញ្ញត្តិ និងវិន័យការងារជាធរមាន។</p></div>
+  </div>
+</section>
+
+<section id="tools" class="rv">
+  <div class="eb">ឧបករណ៍</div><h2>ម៉ាស៊ីនគណនា Subnet</h2>
+  <p class="lead">សាកល្បងជាមួយ <code>172.19.1.89</code> និង <code>23</code>។</p>
+  <div class="glass calc">
+    <div class="row"><input id="ip" value="172.19.1.89" aria-label="IP" inputmode="decimal"><input id="cidr" value="23" aria-label="CIDR" inputmode="numeric"><button class="go" id="go">គណនា</button></div>
+    <div class="res" id="out"></div>
+  </div>
+</section>
+<footer>ករណីសិក្សា៖ បណ្តាញ LAN បុគ្គលិក អគារ A, C និង E · សាកលវិទ្យាល័យ បៀលប្រាយ</footer>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var h='';for(var i=0;i<16;i++){h+='<rect class="pc" style="animation-delay:'+(i*.15)+'s" x="'+(40+(i%8)*35)+'" y="'+(386+Math.floor(i/8)*28)+'" width="26" height="18" rx="4"/>'}
+h+='<path d="M180 366 V376 M53 376 H307" stroke="var(--blue)" stroke-width="2" fill="none"/>';$('pcs').innerHTML=h;
+var nav=$('nav'),menu=$('menu');
+menu.onclick=function(){var o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)};
+var links=[].slice.call(nav.querySelectorAll('a'));
+links.forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open')})});
+var secs=[].slice.call(document.querySelectorAll('section[id]'));
+var bar=$('bar'),steps=$('steps');
+function onScroll(){var d=document.documentElement,y=window.scrollY;
+bar.style.width=(y/(d.scrollHeight-innerHeight)*100)+'%';
+var cur=secs[0].id;secs.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
+links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});
+var r=steps.getBoundingClientRect();steps.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height)))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+document.querySelectorAll('.rv').forEach(function(s){io.observe(s)});
+$('theme').onclick=function(){var d=document.documentElement,l=d.getAttribute('data-theme')?d.getAttribute('data-theme')==='light':matchMedia('(prefers-color-scheme:light)').matches;d.setAttribute('data-theme',l?'dark':'light')};
+function p(s){var a=s.trim().split('.');if(a.length!==4)return null;var n=0;for(var i=0;i<4;i++){var v=+a[i];if(a[i]===''||!(v>=0&&v<=255))return null;n=n*256+v}return n}
+function q(n){return[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
+function calc(){var o=$('out'),n=p($('ip').value),c=parseInt($('cidr').value,10);
+if(n===null||!(c>=0&&c<=32)){o.innerHTML='<div><small>កំហុស</small><b>បញ្ចូល IPv4 និង Prefix 0–32</b></div>';return}
+var m=c===0?0:(0xFFFFFFFF<<(32-c))>>>0,net=(n&m)>>>0,bc=(net|(~m>>>0))>>>0,hs=c>=31?0:Math.pow(2,32-c)-2;
+var r=[['Subnet Mask',q(m)],['Network',q(net)],['Broadcast',q(bc)],['Host ដំបូង',hs?q(net+1):'–'],['Host ចុងក្រោយ',hs?q(bc-1):'–'],['ចំនួន Host ប្រើបាន',hs.toLocaleString()]];
+o.innerHTML=r.map(function(x,i){return'<div style="animation-delay:'+i*.06+'s"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join('')}
+$('go').onclick=calc;['ip','cidr'].forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter')calc()})});calc();
+})();
+</script>
+</body>
+</html>
